@@ -71,83 +71,6 @@ npm run dev
 
 ---
 
-## 🏗️ Project Structure
-
-```
-hostel-management/
-├── backend/
-│   ├── config/
-│   │   └── db.js                 # MongoDB connection
-│   ├── controllers/
-│   │   ├── authController.js     # Login, register, JWT
-│   │   ├── studentController.js  # Student CRUD
-│   │   ├── roomController.js     # Room management & allocation
-│   │   ├── feeController.js      # Fee records & payments
-│   │   ├── complaintController.js
-│   │   ├── attendanceController.js
-│   │   ├── notificationController.js
-│   │   ├── dashboardController.js
-│   │   └── userController.js
-│   ├── middleware/
-│   │   ├── auth.js               # JWT protect + authorize
-│   │   ├── errorHandler.js       # Central error handler
-│   │   └── upload.js             # Multer file upload
-│   ├── models/
-│   │   ├── User.js               # Base user (Admin/Warden/Student)
-│   │   ├── Student.js            # Student profile
-│   │   ├── Room.js               # Hostel rooms
-│   │   ├── Allocation.js         # Room allocation records
-│   │   ├── Fee.js                # Fee records with receipts
-│   │   ├── Complaint.js          # Complaint with responses
-│   │   ├── Attendance.js         # Daily attendance
-│   │   └── Notification.js       # Announcements
-│   ├── routes/
-│   │   ├── authRoutes.js
-│   │   ├── studentRoutes.js
-│   │   ├── roomRoutes.js
-│   │   ├── feeRoutes.js
-│   │   ├── complaintRoutes.js
-│   │   ├── attendanceRoutes.js
-│   │   ├── notificationRoutes.js
-│   │   ├── dashboardRoutes.js
-│   │   └── userRoutes.js
-│   ├── utils/
-│   │   └── seed.js               # Database seeder
-│   ├── uploads/                  # Uploaded files
-│   ├── .env
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js                 # Express + Socket.io entry
-│
-└── frontend/
-    ├── src/
-    │   ├── components/
-    │   │   └── common/
-    │   │       ├── index.jsx     # StatCard, Modal, Spinner, etc.
-    │   │       └── NotificationBell.jsx
-    │   ├── context/
-    │   │   └── AuthContext.jsx   # Global auth state
-    │   ├── layouts/
-    │   │   └── DashboardLayout.jsx  # Sidebar + topbar
-    │   ├── pages/
-    │   │   ├── public/           # Landing, Login, Register, About
-    │   │   ├── admin/            # Dashboard, Students, Rooms, Fees, etc.
-    │   │   ├── student/          # Dashboard, Profile, Room, Fees, etc.
-    │   │   ├── warden/           # Dashboard, Rooms, Attendance, Complaints
-    │   │   └── shared/           # Profile (all roles)
-    │   ├── services/
-    │   │   └── api.js            # Axios API service layer
-    │   ├── App.jsx               # Router + role-based protected routes
-    │   ├── main.jsx
-    │   └── index.css             # Tailwind + custom classes
-    ├── index.html
-    ├── vite.config.js
-    ├── tailwind.config.js
-    └── package.json
-```
-
----
-
 ## 🔌 API Endpoints
 
 ### Auth
@@ -283,25 +206,6 @@ hostel-management/
 
 ---
 
-## 🚀 Deployment
-
-### Deploy Backend to Render
-1. Create new **Web Service** on [render.com](https://render.com)
-2. Connect GitHub repo, set root to `backend/`
-3. Build command: `npm install`
-4. Start command: `npm start`
-5. Add env variables (MONGO_URI, JWT_SECRET, CLIENT_URL, NODE_ENV=production)
-
-### Deploy Frontend to Vercel
-1. Create new project on [vercel.com](https://vercel.com)
-2. Connect repo, set root to `frontend/`
-3. Build: `npm run build`, Output: `dist`
-4. Add env variable: `VITE_API_URL=https://your-backend.onrender.com`
-
-> **Note:** Update `vite.config.js` proxy target or use `VITE_API_URL` for production builds.
-
----
-
 ## ✨ Features
 
 | Feature | Admin | Warden | Student |
@@ -319,8 +223,3 @@ hostel-management/
 | Profile management | ✅ | ✅ | ✅ |
 
 ---
-
-## 📝 License
-MIT — Free for educational and personal use.
-
-Built as a **Final Year Major Project** — suitable for resume, portfolio, and placement interviews.
